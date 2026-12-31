@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="ur" dir="rtl" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<script src="k3common.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#78350f">
+<title>Liya Diya Khata</title>
+<style>
+:root{--bg:#fffbeb;--ink:#0f172a;--mute:#64748b;--line:#fde68a;--gr:#16a34a;--red:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic','Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;touch-action:manipulation}
+.n,input,td,.num{font-family:'Segoe UI',Roboto,Arial,sans-serif}
+.screen{display:none;min-height:100vh}.screen.on{display:block}
+.hdr{background:linear-gradient(120deg,#451a03,#92400e 55%,#d97706);border:6px solid var(--gr);border-radius:0 0 16px 16px;color:#fff;padding:6px 10px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px}
+.hdr h1{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:9px;height:32px;min-width:32px;padding:0 10px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:700}
+.wrap{max-width:1100px;margin:auto;padding:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.btn{border:0;border-radius:20px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(90deg,#1e40af,#3b82f6);font-family:inherit}
+.btn.or{background:linear-gradient(90deg,#ea580c,#fb923c)}.btn.gr{background:linear-gradient(90deg,#15803d,#22c55e)}.btn.rd{background:linear-gradient(90deg,#b91c1c,#ef4444)}.btn.lt{background:#e2e8f0;color:var(--ink)}
+.btn.sm{padding:7px 12px;font-size:13px}
+input,select{font-size:16px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink);width:100%;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+label.l{display:block;font-size:13px;color:#92400e;margin:10px 0 4px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:0;border-radius:18px;padding:18px 10px;color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.tile i{font-style:normal;font-size:34px}
+.t1{background:linear-gradient(135deg,#b45309,#f59e0b)}.t2{background:linear-gradient(135deg,#a16207,#eab308)}.t3{background:linear-gradient(135deg,#475569,#94a3b8)}.t4{background:linear-gradient(135deg,#1e40af,#60a5fa)}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rates div{background:#fff;border:2px solid #f59e0b;border-radius:12px;padding:8px;text-align:center}
+.rates span{display:block;font-size:12px;color:#92400e}.rates b{font-family:'Segoe UI',Arial,sans-serif;font-size:16px;direction:ltr;display:block}
+.list .it{display:flex;align-items:center;gap:10px;padding:10px 6px;border-radius:12px;cursor:pointer;margin-bottom:8px;background:#fef9c3;border:3px solid #dc2626}
+.list .it .ic{width:46px;height:46px;border-radius:10px;background:#b45309;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.list .it .nm{flex:1;min-width:0}.list .it b{display:block;font-size:17px;color:#7f1d1d}.list .it small{color:#1e3a8a;font-size:12px;font-family:'Segoe UI',Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+.dots{background:none;border:0;font-size:24px;color:#475569;cursor:pointer;padding:0 8px}
+.empty{color:var(--mute);text-align:center;padding:26px 8px}
+.fab{position:fixed;bottom:16px;inset-inline-start:16px;z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+body.k3b .fab{bottom:58px}
+.k3{display:grid;gap:5px;margin-bottom:6px}
+.k3 div{border-radius:9px;padding:4px 2px;text-align:center;color:#fff}
+.k3 span{display:block;font-size:11px}.k3 b{font-size:14px;font-family:'Segoe UI',Arial,sans-serif;direction:ltr;display:block}
+.kb{background:linear-gradient(135deg,#1e40af,#3b82f6)}.ko{background:linear-gradient(135deg,#ea580c,#fb923c)}.kg{background:linear-gradient(135deg,#15803d,#22c55e)}.ky{background:linear-gradient(135deg,#a16207,#eab308)}
+.sbox{background:#fff;border:3px solid var(--gr);border-radius:12px;overflow:auto;max-height:calc(100vh - 230px);min-height:200px;-webkit-overflow-scrolling:touch}
+table.kt{border-collapse:separate;border-spacing:0;width:100%}
+table.kt th{position:sticky;top:0;background:#f59e0b;color:#000;font-weight:800;padding:8px 4px;border-inline-start:2px solid #b45309;border-bottom:3px solid #b45309;white-space:nowrap;text-align:center;font-size:14px;z-index:2}
+table.kt td{border-inline-start:2px solid #fde68a;border-bottom:2px solid #fde68a;text-align:center;height:44px;padding:0 5px;white-space:nowrap;font-size:13.5px;min-width:62px;cursor:pointer;background:#fff;direction:ltr}
+table.kt tr:nth-child(even) td{background:#fffdf5}
+table.kt .dc{position:sticky;inset-inline-start:0;z-index:1;background:#dbeafe!important;font-weight:700;font-size:12px;min-width:72px;border-inline-start:3px solid #1d4ed8}
+table.kt th.dc{z-index:3;background:#b45309!important;color:#fff}
+table.kt td.tx{direction:inherit;font-family:inherit;font-weight:700}
+table.kt tr.op td{background:#ede9fe!important;font-weight:800}
+table.kt tfoot td{position:sticky;bottom:0;background:#dcfce7!important;font-weight:800;color:#14532d;border-top:3px solid var(--gr);z-index:2}
+table.kt tfoot td.dc{z-index:3;background:#16a34a!important;color:#fff}
+.g{color:#15803d!important;font-weight:800}.r{color:#dc2626!important;font-weight:800}
+.dayhd td{background:#fef3c7!important;color:#92400e;font-weight:800;font-size:12px;height:26px;text-align:start;direction:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;max-width:1100px;margin:auto;display:flex;gap:6px;padding:6px 8px 8px;background:var(--bg);z-index:6}
+.bar .btn{flex:1;padding:10px 4px;font-size:14px;border-radius:16px}
+body.k3b .bar{bottom:42px}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin-bottom:8px}
+.stk div{background:#fff;border:2px solid #60a5fa;border-radius:12px;padding:6px;text-align:center}
+.stk b{display:block;color:#1e3a8a}.stk span{font-family:'Segoe UI',Arial,sans-serif;font-size:13px;direction:ltr;display:block}
+.seg{display:flex;gap:6px}.seg button{flex:1;border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:10px 4px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.seg button.on.in{background:#dcfce7;border-color:#16a34a;color:#14532d}.seg button.on.out{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}.seg button.on.nt{background:#fef3c7;border-color:#d97706;color:#78350f}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{border:2px solid #f59e0b;background:#fff;border-radius:14px;padding:6px 11px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Segoe UI',Arial,sans-serif}
+.chips button.on{background:#f59e0b;color:#000}
+.res{margin-top:10px;background:#ecfdf5;border:2px solid #16a34a;border-radius:12px;padding:10px;font-weight:800;color:#14532d;font-family:'Segoe UI',Arial,sans-serif;direction:ltr;text-align:center;font-size:16px;line-height:1.7}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.modal .sheet{background:#fff;border-radius:20px 20px 0 0;padding:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 6px;font-size:18px}
+.mbtns{display:flex;gap:8px;margin-top:16px}
+.mbtns .btn{flex:1 1 0;min-width:0;color:#000!important;font-weight:800;font-size:16px;padding:13px 4px;border-radius:14px;border:0;text-align:center;font-family:inherit;cursor:pointer}
+.mbtns .btn.mcan{background:#ffd60a!important}.mbtns .btn.mdel{background:#ff3b30!important}.mbtns .btn.msave{background:#ff9500!important}
+.wr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:5px;align-items:center;margin-bottom:6px}
+.wr input,.wr select{padding:8px 6px;font-size:15px}
+.wr .x{background:#fee2e2;border:0;border-radius:8px;height:38px;width:38px;font-size:18px;cursor:pointer;color:#b91c1c}
+.wh{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:5px;font-size:12px;color:#92400e;font-weight:800;margin-bottom:4px}
+.wh span:last-child{width:38px}
+.bin .it{cursor:default}
+.daynav{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.daynav input{flex:1;padding:7px 8px;font-size:16px;text-align:center;font-weight:700}
+.daynav .ib{background:#b45309;height:38px;min-width:42px;font-size:16px}
+.twow{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;direction:ltr}
+@media (max-width:640px){.side .kt th{font-size:10.5px;padding:5px 1px;white-space:normal;line-height:1.1}.side .kt td{font-size:10.5px;padding:0 1px;height:38px}.side .shd{font-size:14px;padding:5px}.side .kt td.dd{font-size:9.5px}}
+.side{background:#fff;border:3px solid #16a34a;border-radius:12px;overflow:hidden}
+.side.sl{border-color:#dc2626}
+.side .shd{padding:7px;text-align:center;font-weight:800;font-size:16px;color:#000}
+.side .shd.b{background:#86efac}.side .shd.s{background:#fca5a5}
+.side .kt th{position:static;font-size:12.5px;padding:6px 2px}
+.side .kt td{min-width:0;font-size:12.5px;padding:0 3px;height:40px}
+.side .kt td small{display:block;font-size:10px;color:#92400e;line-height:1}
+.side .kt tfoot td{position:static}
+.baqi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.baqi div{border-radius:12px;padding:8px;text-align:center;color:#fff;font-weight:800}
+.baqi span{display:block;font-size:12px;font-weight:700}.baqi b{font-family:'Segoe UI',Arial,sans-serif;font-size:18px;direction:ltr;display:block}
+.pm{display:flex;gap:6px;margin-top:6px}.pm button{flex:1;border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 4px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.pm button.on{background:#fef3c7;border-color:#d97706;color:#78350f}
+.sb2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:8px}
+.sb2 .blk{border-radius:14px;padding:7px 8px;color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.sb2 .blk b.nm{display:block;text-align:center;font-size:16px;font-weight:900;margin-bottom:3px}
+.sb2 .blk .rw{display:grid;grid-template-columns:auto 1fr 1.4fr;gap:4px;font-weight:800;font-size:13.5px;font-family:'Segoe UI',Arial,sans-serif;align-items:center}
+.sb2 .blk .rw span{font-size:11.5px;font-family:inherit;opacity:.95}.sb2 .blk .rw i{font-style:normal;text-align:end;direction:ltr}
+.sb2 .blk .rw.bq{border-top:1px solid rgba(255,255,255,.6);margin-top:2px;padding-top:2px;font-size:14.5px}
+.c0{background:linear-gradient(135deg,#db2777,#f472b6)}.c1{background:linear-gradient(135deg,#dc2626,#f87171)}.c2{background:linear-gradient(135deg,#1d4ed8,#60a5fa)}.c3{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.c4{background:linear-gradient(135deg,#0f766e,#2dd4bf)}.c5{background:linear-gradient(135deg,#c2410c,#fb923c)}.c6{background:linear-gradient(135deg,#15803d,#4ade80)}.c7{background:linear-gradient(135deg,#4338ca,#818cf8)}
+table.kt.stkt td.dc{min-width:0;width:1%;padding:0 4px;font-size:11.5px}
+table.kt.stkt td.nn{min-width:44px;width:12%}table.kt.stkt td.ww{min-width:90px;width:30%;font-size:15px}
+table.kt.stkt tfoot tr.ft2 td{background:#fee2e2!important;color:#7f1d1d}table.kt.stkt tfoot tr.ft1 td{background:#dcfce7!important;color:#14532d}table.kt.stkt tfoot tr.ft3 td{background:#dbeafe!important;color:#1e3a8a}
+table.kt.stkt tfoot td{position:static}
+#lAmt{background:#ecfdf5;font-weight:800;font-size:20px;color:#14532d;text-align:center}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:40;max-width:90%;text-align:center}
+#toast.err{background:#b91c1c}
+</style>
+<script>(function(){var T={blue:['#1e3a8a','#3b82f6','#eff6ff'],pink:['#9d174d','#ec4899','#fdf2f8'],green:['#14532d','#16a34a','#f0fdf4'],purple:['#4c1d95','#8b5cf6','#f5f3ff'],orange:['#9a3412','#f97316','#fff7ed'],dark:['#020617','#334155','#e2e8f0']};var k;try{k=localStorage.getItem('hk1_theme')}catch(e){}var t=T[k];if(!t)return;var s=document.createElement('style');s.textContent='.hdr:not(#s-entry .hdr),.ks-hdr{background:linear-gradient(120deg,'+t[0]+','+t[1]+')!important;color:#fff!important}.ks-hdr h1,.ks-hdr .sub{color:#fff!important}body{background:'+t[2]+'!important}';document.head.appendChild(s);})();</script>
+</head>
+<body>
+
+<!-- HOME -->
+<section class="screen" id="s-home">
+ <div class="hdr"><h1>🪙 <span data-l="title"></span></h1><button class="ib" id="hBk">💾</button><button class="ib" id="hBin">🗑</button><button class="ib" id="hRates">💰</button><button class="ib" id="hWaste">⚙</button><button class="ib" onclick="K3.home()">🏠</button><button class="ib back" onclick="K3.back()"></button></div>
+ <div class="wrap">
+  <div class="tiles">
+   <button class="tile t1" data-type="karat"><i>⚖️</i><span data-l="karat"></span></button>
+   <button class="tile t2" data-type="gold"><i>🥇</i><span data-l="gold"></span></button>
+   <button class="tile t3" data-type="silver"><i>🥈</i><span data-l="silver"></span></button>
+   <button class="tile t4" data-type="stock"><i>📦</i><span data-l="stock"></span></button>
+  </div>
+  <div class="rates"><div><span data-l="goldRate"></span><b id="hgR"></b></div><div><span data-l="silverRate"></span><b id="hsR"></b></div></div>
+  <div class="card" style="margin-top:10px;font-size:13px;color:#92400e" id="licLine"></div>
+ </div>
+</section>
+
+<!-- SHEET LIST -->
+<section class="screen" id="s-list">
+ <div class="hdr"><h1 id="lsTitle"></h1><button class="ib" onclick="openM('mBk')">💾</button><button class="ib" onclick="go('bin')">🗑</button><button class="ib" onclick="K3.home()">🏠</button><button class="ib back" onclick="K3.back()"></button></div>
+ <div class="wrap"><div class="list" id="lsList"></div><div style="height:70px"></div></div>
+ <button class="btn or fab" id="lsAdd">＋ New Page</button>
+</section>
+
+<!-- SHEET -->
+<section class="screen" id="s-sheet">
+ <div class="hdr"><h1 id="shTitle"></h1><button class="ib" id="shItems" style="display:none">📋</button><button class="ib back" onclick="K3.back()"></button></div>
+ <div class="wrap" style="padding:6px">
+  <div class="daynav" id="shDay" style="display:none"><button class="ib" id="dPrev">◀</button><input type="date" id="dDate"><button class="ib" id="dNext">▶</button><button class="ib" id="dToday"></button></div>
+  <div class="k3" id="shCards"></div>
+  <div class="stk" id="shStock"></div>
+  <div class="sbox" id="shBox"><table class="kt" id="shTable"></table></div>
+  <div class="twow" id="shTwo" style="display:none"></div>
+  <div class="baqi" id="shBaqi" style="display:none"></div>
+  <div style="height:64px"></div>
+ </div>
+ <div class="bar"><button class="btn gr" id="shAdd">＋ <span id="shAddL"></span></button><button class="btn rd" id="shAdd2" style="display:none">＋ <span id="shAdd2L"></span></button></div>
+</section>
+
+<!-- RATES -->
+<section class="screen" id="s-rates">
+ <div class="hdr"><h1>💰 <span data-l="rates"></span></h1><button class="ib back" onclick="K3.back()"></button></div>
+ <div class="wrap"><div class="card">
+  <label class="l"><span data-l="goldRate"></span></label><input id="rtGold" type="number" inputmode="decimal" dir="ltr">
+  <label class="l"><span data-l="silverRate"></span></label><input id="rtSilver" type="number" inputmode="decimal" dir="ltr">
+  <div style="font-size:12px;color:#64748b;margin-top:8px">1 Tola = 11.664 g</div>
+  <div class="mbtns"><button class="btn mcan" onclick="K3.back()">Cancel</button><button class="btn msave" id="rtSave">Save</button></div>
+ </div></div>
+</section>
+
+<!-- WASTE + KARAT -->
+<section class="screen" id="s-waste">
+ <div class="hdr"><h1>⚙ <span data-l="wasteKarat"></span></h1><button class="ib back" onclick="K3.back()"></button></div>
+ <div class="wrap">
+  <div class="card">
+   <b data-l="karatList"></b>
+   <div class="chips" id="wkChips"></div>
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="wkNew" type="number" inputmode="decimal" dir="ltr" placeholder="21.5"><button class="btn sm gr" id="wkAdd" style="flex:none">＋</button></div>
+   <div style="font-size:12px;color:#64748b;margin-top:6px" data-l="karatHint"></div>
+  </div>
+  <div class="card">
+   <b data-l="wasteItems"></b>
+   <div style="font-size:12px;color:#64748b;margin:4px 0 8px" data-l="wasteHint"></div>
+   <div class="wh"><span data-l="item"></span><span data-l="mode"></span><span data-l="waste"></span><span data-l="perGram"></span><span></span></div>
+   <div id="wsRows"></div>
+   <button class="btn sm or" id="wsAdd">＋ <span data-l="addItem"></span></button>
+  </div>
+  <div class="card">
+   <b data-l="stockItems"></b>
+   <div class="chips" id="siChips"></div>
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="siNew" autocomplete="off"><button class="btn sm gr" id="siAdd" style="flex:none">＋</button></div>
+   <div style="font-size:12px;color:#64748b;margin-top:6px" data-l="itemsHint"></div>
+  </div>
+  <div class="mbtns"><button class="btn mcan" onclick="K3.back()">Cancel</button><button class="btn msave" id="wsSave">Save</button></div>
+  <div style="height:20px"></div>
+ </div>
+</section>
+
+<!-- BIN -->
+<section class="screen" id="s-bin">
+ <div class="hdr"><h1>🗑 <span data-l="bin"></span></h1><button class="ib back" onclick="K3.back()"></button></div>
+ <div class="wrap"><div class="list bin" id="binList"></div></div>
+</section>
+
+<!-- SHEET NAME MODAL -->
+<div class="modal" id="mSheet"><div class="sheet">
+ <h3 id="msTitle"></h3>
+ <label class="l"><span data-l="name"></span></label><input id="msName" autocomplete="off">
+ <div id="msOpen">
+  <div class="row2">
+   <div><label class="l"><span data-l="openCash"></span></label><input id="msCash" type="number" inputmode="decimal" dir="ltr"></div>
+   <div><label class="l"><span data-l="openWt"></span></label><input id="msWt" type="number" inputmode="decimal" dir="ltr"></div>
+  </div>
+  <div id="msKBox"><label class="l"><span data-l="karatW"></span></label><input id="msKarat" type="number" inputmode="decimal" dir="ltr"></div>
+ </div>
+ <div class="mbtns"><button class="btn mcan" id="msCancel">Cancel</button><button class="btn mdel" id="msDel">Delete</button><button class="btn msave" id="msSave">Save</button></div>
+</div></div>
+
+<!-- LINE MODAL -->
+<div class="modal" id="mLine"><div class="sheet">
+ <h3 id="mlTitle"></h3>
+ <div id="mlBody"></div>
+ <div class="mbtns"><button class="btn mcan" id="mlCancel">Cancel</button><button class="btn mdel" id="mlDel">Delete</button><button class="btn msave" id="mlSave">Save</button></div>
+</div></div>
+
+<!-- BACKUP MODAL -->
+<div class="modal" id="mBk"><div class="sheet">
+ <h3>💾 <span data-l="backup"></span></h3>
+ <button class="btn gr" style="width:100%;margin-top:8px" id="bkSave">📱 <span data-l="bkPhone"></span></button>
+ <button class="btn" style="width:100%;margin-top:10px" id="bkShare">☁️ <span data-l="bkGoogle"></span></button>
+ <button class="btn or" style="width:100%;margin-top:10px" id="bkLoad">📂 <span data-l="bkRestore"></span></button>
+ <input type="file" id="bkFile" accept=".json,application/json" style="display:none">
+ <div class="mbtns"><button class="btn mcan" onclick="K3.back()">Cancel</button></div>
+</div></div>
+
+<!-- RENAME ITEM MODAL -->
+<div class="modal" id="mRen"><div class="sheet">
+ <h3>✏️ <span data-l="renItem"></span></h3>
+ <input id="rnName" autocomplete="off">
+ <div class="mbtns"><button class="btn mcan" id="rnCancel">Cancel</button><button class="btn msave" id="rnSave">Save</button></div>
+</div></div>
+
+<!-- STOCK ITEMS MODAL -->
+<div class="modal" id="mItems"><div class="sheet">
+ <h3 data-l="stockItems"></h3>
+ <div class="chips" id="miChips"></div>
+ <div style="display:flex;gap:6px;margin-top:10px"><input id="miNew" autocomplete="off"><button class="btn sm gr" id="miAdd" style="flex:none">＋</button></div>
+ <div style="font-size:12px;color:#64748b;margin-top:6px" data-l="itemsHint"></div>
+ <div class="mbtns"><button class="btn mcan" id="miCancel">Cancel</button><button class="btn msave" id="miSave">Save</button></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>window.ONLY_TYPE = 'ld';</script>
+<script>
+const CLOUD_URL = 'https://qjjcnnknltksmwsglyro.supabase.co';
+const CLOUD_KEY = 'sb_publishable_OF-Prjhvj2wTf5kpfZ16bA_YYFT2ovb';
+const TOLA = 11.664, DAY = 86400000;
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const r3 = n => Math.round((+n || 0) * 1000) / 1000;
+const MG = v => Math.round((+v || 0) * 1000); // gram -> milligram (poora number, ghalti ki gunjaish nahi)
+const f3 = n => r3(n).toFixed(3);
+const money = n => Math.round(+n || 0).toLocaleString('en-US');
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const shD = d => { const [y, m, dd] = String(d || '').split('-'); return y ? `${dd}-${m}-${y.slice(2)}` : ''; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
+function toast(m, err) { const t = $('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2600); }
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function loadScript(src) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('net')); document.head.appendChild(s); }); }
+const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0092')) d = d.slice(4); else if (d.startsWith('92') && d.length === 12) d = d.slice(2); else if (d.startsWith('0')) d = d.slice(1); return d; };
+
+/* ===== zaban ===== */
+const TXT = {
+ title: ['گولڈ کھاتہ', 'Gold Khata', 'Gold Khata', 'ګولډ کھاته'],
+ karat: ['قیراط شیٹ', 'Karat Sheet', 'Karat Sheet', 'قیراط شیټ'],
+ gold: ['سونا خرید / فروخت', 'Sona Khareed / Bech', 'Gold Buy / Sell', 'سره زر اخیستل / پلورل'],
+ silver: ['چاندی خرید / فروخت', 'Chandi Khareed / Bech', 'Silver Buy / Sell', 'سپین زر اخیستل / پلورل'],
+ stock: ['سٹاک شیٹ', 'Stock Sheet', 'Stock Sheet', 'سټاک شیټ'],
+ goldRate: ['سونا ریٹ (فی تولہ)', 'Sona rate (fi tola)', 'Gold rate (per tola)', 'د سرو زرو نرخ (فی تولہ)'],
+ silverRate: ['چاندی ریٹ (فی تولہ)', 'Chandi rate (fi tola)', 'Silver rate (per tola)', 'د سپینو زرو نرخ (فی تولہ)'],
+ rates: ['ریٹ', 'Rate', 'Rates', 'نرخ'],
+ wasteKarat: ['ویسٹ اور قیراط', 'Waste aur Karat', 'Waste & Karat', 'ویسټ او قیراط'],
+ karatList: ['قیراط کی لسٹ', 'Karat ki list', 'Karat list', 'د قیراط لست'],
+ karatHint: ['قیراط پر ٹچ کریں تو ہٹ جائے گا', 'Karat par touch karein to hat jayega', 'Tap a karat to remove it', 'په قیراط ټچ وکړئ لرې به شي'],
+ wasteItems: ['ویسٹ کی آئٹمز', 'Waste ki items', 'Waste items', 'د ویسټ توکي'],
+ wasteHint: ['فی نگ: ہر نگ پر اتنا ویسٹ۔ فی وزن: اتنے گرام پر اتنا ویسٹ (مثلاً 1.5 گرام پر 0.1)', 'Fi nag: har nag par itna waste. Fi wazan: itne gram par itna waste (maslan 1.5 gram par 0.1)', 'Per piece: this much waste on each piece. Per weight: this much waste per these grams (e.g. 0.1 per 1.5 g)', 'فی نګ: په هر نګ دومره ویسټ. فی وزن: په دومره ګرامه دومره ویسټ'],
+ item: ['آئٹم', 'Item', 'Item', 'توکی'], mode: ['طریقہ', 'Tareeqa', 'Type', 'طریقه'], waste: ['ویسٹ', 'Waste', 'Waste', 'ویسټ'], perGram: ['فی گرام', 'Fi gram', 'Per g', 'فی ګرام'],
+ perNag: ['فی نگ', 'Fi nag', 'Per pc', 'فی نګ'], perWt: ['فی وزن', 'Fi wazan', 'Per wt', 'فی وزن'],
+ addItem: ['آئٹم جوڑیں', 'Item jorein', 'Add item', 'توکی زیات کړئ'],
+ bin: ['ری سائیکل بن', 'Recycle Bin', 'Recycle Bin', 'ری سایکل بن'],
+ name: ['نام', 'Naam', 'Name', 'نوم'],
+ openCash: ['شروع کی رقم', 'Shuru ki rakam', 'Opening cash', 'پیل پیسې'],
+ openWt: ['شروع کا وزن (گرام)', 'Shuru ka wazan (gram)', 'Opening weight (g)', 'پیل وزن (ګرام)'],
+ newLine: ['نئی لائن', 'Nayi Line', 'New Line', 'نوې کرښه'],
+ stockItems: ['سٹاک کی آئٹمز', 'Stock ki items', 'Stock items', 'د سټاک توکي'],
+ itemsHint: ['آئٹم پر ٹچ کریں تو ہٹ جائے گی', 'Item par touch karein to hat jayegi', 'Tap an item to remove it', 'په توکي ټچ وکړئ لرې به شي'],
+ date: ['تاریخ', 'Date', 'Date', 'نیټه'], nag: ['نگ', 'Nag', 'Pcs', 'نګ'], wazan: ['وزن', 'Wazan', 'Weight', 'وزن'],
+ aya: ['آیا', 'Aaya', 'In', 'راغی'], gaya: ['گیا', 'Gaya', 'Out', 'لاړ'],
+ aya24: ['آیا 24K', 'Aaya 24K', 'In 24K', 'راغی 24K'], gaya24: ['گیا 24K', 'Gaya 24K', 'Out 24K', 'لاړ 24K'], baqi24: ['باقی 24K', 'Baqi 24K', 'Balance 24K', 'پاتې 24K'],
+ pure24: ['خالص 24 قیراط وزن', 'Khalis 24 karat wazan', 'Pure 24K weight', 'خالص 24 قیراط وزن'],
+ karatW: ['قیراط', 'Karat', 'Karat', 'قیراط'],
+ kul: ['کل', 'Kul', 'Total', 'ټول'],
+ buy: ['خریدا', 'Khareeda', 'Bought', 'واخیست'], sell: ['بیچا', 'Becha', 'Sold', 'وپلورل'], type: ['قسم', 'Qism', 'Type', 'ډول'],
+ rate: ['ریٹ فی تولہ', 'Rate fi tola', 'Rate / tola', 'نرخ فی تولہ'], amount: ['رقم', 'Rakam', 'Amount', 'پیسې'],
+ baqiCash: ['باقی رقم', 'Baqi rakam', 'Cash balance', 'پاتې پیسې'], baqiWt: ['باقی وزن', 'Baqi wazan', 'Weight balance', 'پاتې وزن'],
+ todayBuy: ['آج خریدا', 'Aaj khareeda', 'Bought today', 'نن واخیست'], todaySell: ['آج بیچا', 'Aaj becha', 'Sold today', 'نن وپلورل'],
+ opening: ['شروع', 'Shuru', 'Opening', 'پیل'], tola: ['تولہ', 'Tola', 'Tola', 'تولہ'],
+ plus: ['آیا (+)', 'Aaya (+)', 'In (+)', 'راغی (+)'], minus: ['گیا (−)', 'Gaya (−)', 'Out (−)', 'لاړ (−)'],
+ noSheet: ['ابھی کوئی شیٹ نہیں۔ نیچے "New Page" دبائیں', 'Abhi koi sheet nahi. Neeche "New Page" dabayein', 'No sheet yet. Tap "New Page" below', 'تر اوسه شیټ نشته. لاندې "New Page" ووهئ'],
+ noLine: ['ابھی کوئی لائن نہیں', 'Abhi koi line nahi', 'No lines yet', 'تر اوسه کرښه نشته'],
+ binEmpty: ['ری سائیکل بن خالی ہے', 'Recycle bin khali hai', 'Recycle bin is empty', 'ری سایکل بن خالي دی'],
+ restore: ['واپس لائیں', 'Wapas laayein', 'Restore', 'بیرته راوړئ'], forever: ['ہمیشہ کے لیے', 'Hamesha ke liye', 'Forever', 'د تل لپاره'],
+ sheetW: ['شیٹ', 'Sheet', 'Sheet', 'شیټ'], lineW: ['لائن', 'Line', 'Line', 'کرښه'],
+ saved: ['محفوظ ہو گیا', 'Mehfooz ho gaya', 'Saved', 'خوندي شو'], toBin: ['ری سائیکل بن میں چلا گیا', 'Recycle bin mein chala gaya', 'Moved to recycle bin', 'ری سایکل بن ته لاړ'],
+ restored: ['واپس آ گیا', 'Wapas aa gaya', 'Restored', 'بیرته راغی'],
+ askBin: ['ری سائیکل بن میں بھیجیں؟', 'Recycle bin mein bhejein?', 'Move to recycle bin?', 'ری سایکل بن ته یې ولیږئ؟'],
+ askForever: ['ہمیشہ کے لیے مٹا دیں؟ واپس نہیں آئے گا', 'Hamesha ke liye mita dein? Wapas nahi aayega', 'Delete forever? It cannot come back', 'د تل لپاره ړنګ کړئ؟'],
+ needName: ['نام لکھیں', 'Naam likhein', 'Write a name', 'نوم ولیکئ'], needWt: ['وزن لکھیں', 'Wazan likhein', 'Enter weight', 'وزن ولیکئ'], needKarat: ['قیراط لکھیں', 'Karat likhein', 'Enter karat', 'قیراط ولیکئ'],
+ needItem: ['آئٹم چنیں', 'Item chunein', 'Choose an item', 'توکی وټاکئ'], needRate: ['ریٹ لکھیں', 'Rate likhein', 'Enter rate', 'نرخ ولیکئ'],
+ days: ['دن باقی', 'din baqi', 'days left', 'ورځې پاتې'], ends: ['ختم', 'Khatam', 'Ends', 'ختم'],
+ newSheet: ['نئی شیٹ', 'Nayi Sheet', 'New Sheet', 'نوې شیټ'], edit: ['تبدیل کریں', 'Tabdeel karein', 'Edit', 'بدل کړئ'],
+ lines: ['لائنیں', 'lines', 'lines', 'کرښې'], noItems: ['پہلے 📋 سے آئٹمز جوڑیں', 'Pehle 📋 se items jorein', 'First add items with 📋', 'لومړی له 📋 توکي زیات کړئ'],
+ backup: ['بیک اپ', 'Backup', 'Backup', 'بیک اپ'],
+ bkPhone: ['موبائل میں محفوظ کریں', 'Mobile mein save karein', 'Save to phone', 'په موبایل کې خوندي کړئ'],
+ bkGoogle: ['گوگل ڈرائیو / واٹس ایپ پر بھیجیں', 'Google Drive / WhatsApp par bhejein', 'Send to Google Drive / WhatsApp', 'ګوګل ډرایو / واټس اپ ته ولیږئ'],
+ bkRestore: ['بیک اپ فائل سے واپس لائیں', 'Backup file se wapas laayein', 'Restore from backup file', 'له بیک اپ فایل بیرته راوړئ'],
+ bkAsk: ['اس فائل کا ڈیٹا موجودہ ڈیٹا کی جگہ آ جائے گا۔ ٹھیک ہے؟', 'Is file ka data maujooda data ki jagah aa jayega. Theek hai?', 'The data in this file will replace the current data. OK?', 'د دې فایل ډیټا به د اوسني ځای ونیسي. سمه ده؟'],
+ bkBad: ['یہ گولڈ کھاتہ کی بیک اپ فائل نہیں', 'Ye Gold Khata ki backup file nahi', 'Not a Gold Khata backup file', 'دا د ګولډ کھاتې بیک اپ نه دی'],
+ goldW: ['سونا', 'Sona', 'Gold', 'سره زر'], silverW: ['چاندی', 'Chandi', 'Silver', 'سپین زر'],
+ dayOpen: ['آج کا شروع', 'Aaj ka shuru', 'Day opening', 'د ورځې پیل'], todayBtn: ['آج', 'Aaj', 'Today', 'نن'],
+ pmW: ['ریٹ سیدھا وزن پر', 'Rate seedha wazan par', 'Rate on weight', 'نرخ په وزن'], pmP: ['پہلے 24K بنا کر ریٹ', 'Pehle 24K bana kar rate', 'Rate after 24K', 'لومړی 24K بیا نرخ'],
+ noEntry: ['کوئی اندراج نہیں', 'Koi entry nahi', 'No entry', 'هیڅ نشته'],
+ renItem: ['آئٹم کا نام بدلیں', 'Item ka naam badlein', 'Rename item', 'د توکي نوم بدل کړئ'], baqiS: ['باقی', 'Baqi', 'Left', 'پاتې'],
+ ld: ['لیا دیا کھاتہ', 'Liya Diya Khata', 'Liya Diya Khata', 'اخیستل ورکول کھاته'],
+ got: ['لیا', 'Liya', 'Got', 'واخیستل'], gave: ['دیا', 'Diya', 'Gave', 'ورکړل'],
+ tafseel: ['تفصیل', 'Tafseel', 'Details', 'تفصیل'], lena: ['لینا ہے', 'Lena hai', 'To get', 'اخیستل دي'], dena: ['دینا ہے', 'Dena hai', 'To give', 'ورکول دي'], barabar: ['برابر', 'Barabar', 'Settled', 'برابر'],
+ needRs: ['رقم لکھیں', 'Rakam likhein', 'Enter amount', 'پیسې ولیکئ'],
+ pure24s: ['خالص 24K', 'Khalis 24K', 'Pure 24K', 'خالص 24K'],
+ kulWt: ['کل وزن (ویسٹ سمیت)', 'Kul wazan (waste samet)', 'Total weight (with waste)', 'ټول وزن (له ویسټ سره)']
+};
+const LI = {ur: 0, ru: 1, en: 2, ps: 3}[K3.lang()] ?? 0;
+const t = k => (TXT[k] || [k])[LI] || (TXT[k] || [k])[0];
+if (!K3.rtl()) { document.documentElement.dir = 'ltr'; document.documentElement.lang = K3.lang(); }
+document.querySelectorAll('[data-l]').forEach(e => e.textContent = t(e.dataset.l));
+document.querySelectorAll('.ib.back').forEach(b => b.textContent = K3.backLabel());
+const TYPE_NAME = {karat: 'karat', gold: 'gold', silver: 'silver', stock: 'stock'};
+
+/* ===== data ===== */
+const DEF_SET = () => ({gold: 0, silver: 0, stockItems: DEF_STOCK_ITEMS.slice(), karats: [24, 23, 22.5, 22, 21, 20, 18, 16, 14],
+  waste: [{id: 'w1', name: 'Kara', mode: 'nag', val: 0, per: 1}, {id: 'w2', name: 'Choori', mode: 'nag', val: 0, per: 1}, {id: 'w3', name: 'Set', mode: 'wt', val: 0, per: 1}, {id: 'w4', name: 'Angoothi', mode: 'wt', val: 0, per: 1}]});
+const DEF_STOCK_ITEMS = ['Set', 'Angoothi', 'Choori', 'Kara', 'Chain', 'Locket', 'Bali', 'Tops', 'Har', 'Bracelet'];
+const EMPTY = () => ({sheets: [], set: DEF_SET()});
+let S = EMPTY(), ACC = null, SB = null, pending = [];
+const IDB = {
+  db: null,
+  open() { return new Promise((res, rej) => { const r = indexedDB.open('gold_khata', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
+  get(k) { return new Promise((res, rej) => { if (!this.db) return res(lsGet('gk_' + k)); const q = this.db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  set(k, v) { return new Promise((res, rej) => { if (!this.db) { lsSet('gk_' + k, v); return res(); } const x = this.db.transaction('kv', 'readwrite'); x.objectStore('kv').put(v, k); x.oncomplete = res; x.onerror = () => rej(x.error); }); }
+};
+async function getSB() { if (SB) return SB; await loadScript('lib/supabase.min.js'); SB = supabase.createClient(CLOUD_URL, CLOUD_KEY); return SB; }
+const saveLocal = async () => { try { await IDB.set('state:' + ACC, S); await IDB.set('pending:' + ACC, pending); } catch (e) { toast('Save error', true); } };
+const rowId = id => ACC + ':' + id;
+async function flush() {
+  if (!SB || !pending.length) return;
+  const ops = pending.slice();
+  try {
+    const last = new Map(), dels = [];
+    for (const o of ops) { if (o.op === 'up') last.set(o.row.id, o.row); else dels.push(o.id); }
+    const ups = [...last.values()].filter(r => !dels.includes(r.id));
+    for (let i = 0; i < ups.length; i += 100) { const {error} = await SB.from('khata2').upsert(ups.slice(i, i + 100)); if (error) throw error; }
+    for (let i = 0; i < dels.length; i += 100) { const {error} = await SB.from('khata2').delete().in('id', dels.slice(i, i + 100)); if (error) throw error; }
+    pending = pending.slice(ops.length); await saveLocal();
+  } catch (e) { console.warn(e); }
+}
+window.addEventListener('online', flush);
+async function putSheet(sh) {
+  sh.upd = Date.now();
+  const i = S.sheets.findIndex(x => x.id === sh.id); if (i >= 0) S.sheets[i] = sh; else S.sheets.push(sh);
+  pending.push({op: 'up', row: {id: rowId('g_' + sh.id), account: ACC, kind: 'gsheet', data: sh, updated_at: new Date().toISOString()}});
+  await saveLocal(); flush();
+}
+async function dropSheet(id) {
+  S.sheets = S.sheets.filter(x => x.id !== id);
+  pending.push({op: 'del', id: rowId('g_' + id)});
+  await saveLocal(); flush();
+}
+async function putSet() {
+  pending.push({op: 'up', row: {id: rowId('gset'), account: ACC, kind: 'gset', data: S.set, updated_at: new Date().toISOString()}});
+  await saveLocal(); flush();
+}
+async function pull() {
+  let all = [], from = 0;
+  for (;;) { const {data, error} = await SB.from('khata2').select('kind,data').eq('account', ACC).in('kind', ['gsheet', 'gset']).range(from, from + 999); if (error) throw error; all = all.concat(data); if (data.length < 1000) break; from += 1000; }
+  const n = EMPTY(); let gotSet = false;
+  for (const r of all) { if (r.kind === 'gsheet') n.sheets.push(r.data); else if (r.kind === 'gset') { n.set = r.data; gotSet = true; } }
+  if (!gotSet && !all.length) return; // server par kuch nahi: local hi rehne do
+  S = n;
+}
+function fixS() {
+  S.sheets = (S.sheets || []).map(s => Object.assign({lines: [], items: s.type === 'stock' ? DEF_STOCK_ITEMS.slice() : [], cash: 0, wt: 0}, s));
+  S.set = Object.assign(DEF_SET(), S.set || {});
+  if (!Array.isArray(S.set.stockItems)) S.set.stockItems = DEF_STOCK_ITEMS.slice();
+}
+
+/* ===== license (Generator: GOLD786) ===== */
+const LIC_SECRET = 'AWAIS786', LIC_APP = 'HISAB1';
+function licHash(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; h = Math.imul(h, 3266489917) >>> 0; h ^= h >>> 16; return (h >>> 0).toString(16).toUpperCase().padStart(8, '0'); }
+function parseKey(phone, key) { const k = String(key || '').toUpperCase().replace(/[^0-9A-F]/g, ''); if (k.length !== 16) return null; const serial = k.slice(0, 4), days = parseInt(k.slice(4, 8), 16), hash = k.slice(8); if (!days || hash !== licHash(LIC_SECRET + '|' + LIC_APP + '|' + phone + '|' + days + '|' + serial)) return null; return {serial, days}; }
+function nowSafe() { const seen = num(lsGet('k3_seen')), n = Math.max(Date.now(), seen); lsSet('k3_seen', n); return n; }
+function licInfo() { const L = lsGet('hk1_license'); if (!L) return null; const p = parseKey(L.phone, L.key); if (!p) return null; const exp = L.activated + p.days * DAY; return {...L, days: p.days, exp, left: Math.ceil((exp - nowSafe()) / DAY)}; }
+function licOk() { const i = licInfo(); return i && i.left > 0 ? i : null; }
+
+/* ===== hisaab ===== */
+const toKarat = (pure, k) => k > 0 ? pure * 24 / k : 0;          // khalis 24K -> us karat ka wazan
+const toPure = (w, k) => w * k / 24;                              // karat wazan -> khalis 24K
+function autoWaste(item, nag, wt) {
+  const w = S.set.waste.find(x => x.name.trim().toLowerCase() === String(item || '').trim().toLowerCase());
+  if (!w || !(w.val > 0)) return 0;
+  return w.mode === 'nag' ? r3(nag * w.val) : (w.per > 0 ? r3(wt / w.per * w.val) : 0);
+}
+function lineCalc(sh, l) {
+  if (sh.type === 'karat') {
+    if (l.k === 'in') return {pureIn: r3(l.pure), kw: r3(toKarat(l.pure, l.karat))};
+    const tot = (+l.wt || 0) + (+l.waste || 0);
+    return {tot: r3(tot), pureOut: r3(toPure(tot, l.karat))};
+  }
+  if (sh.type === 'gold' || sh.type === 'silver') { const w = MG(l.wt), k = +l.karat || 0, rate = +l.rate || 0; const amt = sh.type === 'gold' && l.pm === 'p' && k > 0 ? Math.round(w * k * rate / (24 * 11664)) : Math.round(w * rate / 11664); return {amt}; }
+  return {};
+}
+const live = sh => (sh.lines || []).filter(l => !l.del).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.c || 0) - (b.c || 0));
+
+/* ===== navigation ===== */
+let CUR = 'home', TYPE = null, SH = null, EDIT = null, VD = null;
+function go(s) {
+  CUR = s; try { sessionStorage.setItem('gk_nav', JSON.stringify({CUR: s, TYPE, SH, VD})); if (s !== 'sheet') sessionStorage.removeItem('gk_draft'); } catch (e) {}
+  document.querySelectorAll('.screen').forEach(x => x.classList.toggle('on', x.id === 's-' + s));
+  ({home: renderHome, list: renderList, sheet: renderSheet, rates: renderRates, waste: renderWaste, bin: renderBin})[s]();
+  window.scrollTo(0, 0);
+}
+function goBack() {
+  const m = document.querySelector('.modal.on'); if (m) { closeM(m.id); return true; }
+  const p = (window.ONLY_TYPE ? {sheet: 'list', bin: 'list'} : {list: 'home', sheet: 'list', rates: 'home', waste: 'home', bin: 'home'})[CUR];
+  if (p) { go(p); return true; } return false;
+}
+K3.navInit(goBack);
+const openM = id => $(id).classList.add('on');
+const closeM = id => { $(id).classList.remove('on'); if (id === 'mLine') try { sessionStorage.removeItem('gk_draft'); } catch (e) {} };
+
+/* ===== home ===== */
+function renderHome() {
+  $('hgR').textContent = S.set.gold ? money(S.set.gold) : '—';
+  $('hsR').textContent = S.set.silver ? money(S.set.silver) : '—';
+  const i = licInfo();
+  $('licLine').innerHTML = i ? `🔑 0${esc(i.phone)} • <b class="n">${Math.max(0, i.left)}</b> ${t('days')} • ${t('ends')}: <span class="n">${shD(new Date(i.exp).toISOString().slice(0, 10))}</span>` : '';
+}
+document.querySelectorAll('.tile').forEach(b => b.onclick = () => { TYPE = b.dataset.type; go('list'); });
+$('hRates').onclick = () => go('rates');
+$('hWaste').onclick = () => go('waste');
+$('hBin').onclick = () => go('bin');
+
+/* ===== sheet list ===== */
+const ICON = {karat: '⚖️', gold: '🥇', silver: '🥈', stock: '📦', ld: '🤝'};
+function renderList() {
+  $('lsTitle').textContent = ICON[TYPE] + ' ' + t(TYPE);
+  const a = S.sheets.filter(s => s.type === TYPE && !s.del).sort((x, y) => (y.upd || 0) - (x.upd || 0));
+  $('lsList').innerHTML = a.length ? a.map(s => `<div class="it" data-s="${s.id}"><div class="ic">${ICON[TYPE]}</div><div class="nm"><b>${esc(s.name)}</b><small>${live(s).length} ${t('lines')}${s.upd ? ' • ' + shD(new Date(s.upd).toISOString().slice(0, 10)) : ''}</small></div><button class="dots" data-sm="${s.id}">⋮</button></div>`).join('') : `<div class="empty">${t('noSheet')}</div>`;
+}
+$('lsList').onclick = e => {
+  const d = e.target.closest('[data-sm]'); if (d) { e.stopPropagation(); sheetForm(S.sheets.find(s => s.id === d.dataset.sm)); return; }
+  const it = e.target.closest('[data-s]'); if (it) { SH = it.dataset.s; VD = null; go('sheet'); }
+};
+$('lsAdd').onclick = () => sheetForm(null);
+let SF = null;
+function sheetForm(sh) {
+  SF = sh;
+  $('msTitle').textContent = sh ? t('edit') : t('newSheet');
+  $('msName').value = sh ? sh.name : '';
+  const money_ = TYPE === 'gold' || TYPE === 'silver';
+  $('msOpen').style.display = money_ ? '' : 'none';
+  $('msCash').value = sh && sh.cash ? sh.cash : ''; $('msWt').value = sh && sh.wt ? sh.wt : ''; $('msKBox').style.display = TYPE === 'gold' ? '' : 'none'; $('msKarat').value = sh && sh.ok ? sh.ok : 24;
+  $('msDel').style.display = sh ? '' : 'none';
+  openM('mSheet'); setTimeout(() => $('msName').focus(), 60);
+}
+$('msCancel').onclick = () => K3.back();
+$('msSave').onclick = async () => {
+  const name = $('msName').value.trim(); if (!name) { toast(t('needName'), true); return; }
+  const sh = SF ? {...SF} : {id: uid(), type: TYPE, lines: [], items: TYPE === 'stock' ? DEF_STOCK_ITEMS.slice() : [], c: Date.now()};
+  sh.name = name; sh.cash = num($('msCash').value); sh.wt = num($('msWt').value); if (sh.type === 'gold') sh.ok = num($('msKarat').value) || 24;
+  await putSheet(sh); closeM('mSheet'); toast(t('saved'));
+  if (!SF) { SH = sh.id; VD = null; go('sheet'); } else go(CUR);
+};
+$('msDel').onclick = async () => {
+  if (!SF || !confirm(t('askBin'))) return;
+  await putSheet({...SF, del: Date.now()}); closeM('mSheet'); toast(t('toBin')); if (CUR === 'sheet') go('list'); else go(CUR);
+};
+$('msName').addEventListener('keydown', e => { if (e.key === 'Enter') $('msSave').click(); });
+
+/* ===== sheet ===== */
+const cur = () => S.sheets.find(s => s.id === SH);
+function card(cls, label, val) { return `<div class="${cls}"><span>${label}</span><b>${val}</b></div>`; }
+function renderSheet() {
+  const sh = cur(); if (!sh) { go('list'); return; }
+  $('shTitle').textContent = ICON[sh.type] + ' ' + sh.name;
+  $('shItems').style.display = 'none';
+  $('shStock').innerHTML = '';
+  const L = live(sh), td = today();
+  let head = '', body = '', foot = '', cards = '';
+  const dayRow = (d, cols) => `<tr class="dayhd"><td class="dc">${shD(d)}</td><td colspan="${cols}"></td></tr>`;
+  if (sh.type === 'karat') {
+    let tIn = 0, tOut = 0, tNag = 0, tWs = 0; // milligram mein jama
+    head = `<tr><th class="dc">${t('date')}</th><th>${t('type')}</th><th>${t('item')}</th><th>${t('nag')}</th><th>${t('wazan')}</th><th>${t('waste')}</th><th>${t('karatW')}</th><th>${t('aya24')}</th><th>${t('gaya24')}</th></tr>`;
+    body = L.map(l => {
+      const c = lineCalc(sh, l);
+      if (l.k === 'in') { tIn += MG(c.pureIn); return `<tr data-l="${l.id}"><td class="dc">${shD(l.date)}</td><td class="tx g">${t('aya')}</td><td class="tx">${esc(l.item || '')}</td><td></td><td>${f3(c.kw)}</td><td></td><td>${l.karat}K</td><td class="g">${f3(c.pureIn)}</td><td></td></tr>`; }
+      tOut += MG(c.pureOut); tNag += +l.nag || 0; tWs += MG(l.waste);
+      return `<tr data-l="${l.id}"><td class="dc">${shD(l.date)}</td><td class="tx r">${t('gaya')}</td><td class="tx">${esc(l.item || '')}</td><td>${l.nag || ''}</td><td>${f3(l.wt)}</td><td>${f3(l.waste)}</td><td>${l.karat}K</td><td></td><td class="r">${f3(c.pureOut)}</td></tr>`;
+    }).join('');
+    foot = `<tr><td class="dc">${t('kul')}</td><td></td><td></td><td>${tNag}</td><td></td><td>${f3(tWs / 1000)}</td><td></td><td>${f3(tIn / 1000)}</td><td>${f3(tOut / 1000)}</td></tr>`;
+    const bq = (tIn - tOut) / 1000;
+    cards = card('kg', t('aya24'), f3(tIn / 1000)) + card('ko', t('gaya24'), f3(tOut / 1000)) + card('kb', t('baqi24'), `<span class="${bq < 0 ? '' : ''}">${f3(bq)}</span>`);
+    $('shCards').style.gridTemplateColumns = 'repeat(3,1fr)';
+  } else if (sh.type === 'gold' || sh.type === 'silver') {
+    const G = sh.type === 'gold', MW = t(G ? 'goldW' : 'silverW'), D = VD || td;
+    let cash = Math.round(+sh.cash || 0), wm = MG(sh.wt);
+    const byK = {}; const addK = (k, w) => { k = +k || 24; byK[k] = (byK[k] || 0) + w; };
+    if (wm) addK(sh.ok || 24, wm);
+    const apply = l => { const a = lineCalc(sh, l).amt, w = MG(l.wt); if (l.k === 'buy') { cash -= a; wm += w; addK(l.karat, w); } else { cash += a; wm -= w; addK(l.karat, -w); } };
+    L.filter(l => (l.date || '') < D).forEach(apply);
+    const oc = cash, ow = wm / 1000;
+    const day = L.filter(l => l.date === D); day.forEach(apply);
+    const wt = wm / 1000;
+    const side = (k, cls, hc) => {
+      const a = day.filter(l => l.k === k); let sw = 0, sa = 0;
+      const rows = a.map(l => { const am = lineCalc(sh, l).amt; sw += MG(l.wt); sa += am; return `<tr data-l="${l.id}"><td class="dd">${shD(l.date).slice(0, 5)}</td><td>${f3(l.wt)}${G ? `<small>${l.karat || 24}K${l.pm === 'p' ? ' →24K' : ''}</small>` : ''}</td><td>${money(l.rate)}</td><td class="${k === 'buy' ? 'r' : 'g'}">${money(am)}</td></tr>`; }).join('');
+      return `<div class="side ${cls}"><div class="shd ${hc}">${MW} ${t(k)}</div><table class="kt"><thead><tr><th>${t('date')}</th><th>${t('wazan')}</th><th>${t('rate')}</th><th>${t('amount')}</th></tr></thead><tbody>${rows || `<tr><td colspan="4" style="color:#94a3b8">${t('noEntry')}</td></tr>`}</tbody><tfoot><tr><td>${t('kul')}</td><td>${f3(sw / 1000)}</td><td></td><td>${money(sa)}</td></tr></tfoot></table></div>`;
+    };
+    $('shTwo').innerHTML = `<div class="two">${side('buy', '', 'b')}${side('sell', 'sl', 's')}</div>`;
+    $('shBaqi').innerHTML = `<div style="background:linear-gradient(135deg,#1e40af,#3b82f6)"><span>${t('baqiCash')}</span><b>${money(cash)}</b></div><div style="background:linear-gradient(135deg,#a16207,#eab308)"><span>${t('baqiWt')}</span><b>${f3(wt)} g</b><span>${f3(wt / TOLA)} ${t('tola')}</span></div>`;
+    if (G) {
+      const ks = Object.keys(byK).filter(k => byK[k] !== 0).sort((a, b) => b - a); let pure = 0;
+      ks.forEach(k => pure += Math.round(byK[k] * k / 24)); pure /= 1000;
+      $('shStock').innerHTML = ks.length > 0 ? ks.map(k => `<div><b>${k}K</b><span>${f3(byK[k] / 1000)} g</span></div>`).join('') + `<div style="border-color:#16a34a;background:#ecfdf5"><b>${t('pure24s')}</b><span>${f3(pure)} g</span></div>` : '';
+    }
+    cards = card('kb', t('dayOpen') + ' • ' + t('amount'), money(oc)) + card('ky', t('dayOpen') + ' • ' + MW, f3(ow) + ' g') + card('kg', t('baqiCash'), money(cash)) + card('ko', t('baqiWt'), f3(wt) + ' g');
+    $('shCards').style.gridTemplateColumns = 'repeat(4,1fr)';
+  } else if (sh.type === 'ld') {
+    let tg = 0, tt = 0;
+    const side = (k, cls, hc) => {
+      const a = L.filter(l => l.k === k); let sa = 0;
+      const rows = a.map(l => { const r = Math.round(+l.rs || 0); sa += r; return `<tr data-l="${l.id}"><td class="dd">${shD(l.date)}</td><td style="direction:inherit;font-family:inherit;white-space:normal;text-align:start">${esc(l.det || '')}</td><td class="${k === 'gave' ? 'r' : 'g'}">${money(r)}</td></tr>`; }).join('');
+      if (k === 'gave') tg = sa; else tt = sa;
+      return `<div class="side ${cls}"><div class="shd ${hc}">${t(k)}</div><table class="kt"><thead><tr><th>${t('date')}</th><th>${t('tafseel')}</th><th>${t('amount')}</th></tr></thead><tbody>${rows || `<tr><td colspan="3" style="color:#94a3b8">${t('noEntry')}</td></tr>`}</tbody><tfoot><tr><td>${t('kul')}</td><td></td><td>${money(sa)}</td></tr></tfoot></table></div>`;
+    };
+    $('shTwo').innerHTML = `<div class="two">${side('gave', 'sl', 's')}${side('got', '', 'b')}</div>`;
+    const bq = tg - tt;
+    $('shBaqi').innerHTML = `<div style="grid-column:1/-1;background:linear-gradient(135deg,${bq > 0 ? '#15803d,#22c55e' : bq < 0 ? '#b91c1c,#ef4444' : '#475569,#94a3b8'})"><span>${bq > 0 ? t('lena') : bq < 0 ? t('dena') : t('barabar')}</span><b>${money(Math.abs(bq))}</b></div>`;
+    cards = card('ko', t('gave') + ' • ' + t('kul'), money(tg)) + card('kg', t('got') + ' • ' + t('kul'), money(tt)) + card('kb', bq >= 0 ? t('lena') : t('dena'), money(Math.abs(bq)));
+    $('shCards').style.gridTemplateColumns = 'repeat(3,1fr)';
+  } else {
+    const names = S.set.stockItems.slice(); L.forEach(l => { if (l.item && !names.includes(l.item)) names.push(l.item); });
+    const st = {}; names.forEach(n => st[n] = {in: {n: 0, w: 0}, out: {n: 0, w: 0}});
+    const T = {in: {n: 0, w: 0}, out: {n: 0, w: 0}};
+    head = `<tr><th class="dc">${t('date')}</th><th>${t('item')}</th><th>${t('nag')}</th><th>${t('wazan')}</th></tr>`;
+    body = L.map(l => {
+      const k = l.k === 'in' ? 'in' : 'out', s1 = k === 'in', x = st[l.item] || (st[l.item] = {in: {n: 0, w: 0}, out: {n: 0, w: 0}});
+      x[k].n += +l.nag || 0; x[k].w += MG(l.wt); T[k].n += +l.nag || 0; T[k].w += MG(l.wt);
+      return `<tr data-l="${l.id}"><td class="dc">${shD(l.date).slice(0, 5)}</td><td class="tx ${s1 ? 'g' : 'r'}">${esc(l.item)} <small>${s1 ? '(+)' : '(−)'}</small></td><td class="nn ${s1 ? 'g' : 'r'}">${s1 ? '+' : '−'}${l.nag || 0}</td><td class="ww ${s1 ? 'g' : 'r'}">${s1 ? '+' : '−'}${f3(l.wt)}</td></tr>`;
+    }).join('');
+    foot = `<tr class="ft1"><td class="dc">${t('aya')}</td><td></td><td class="nn">${T.in.n}</td><td class="ww">${f3(T.in.w / 1000)}</td></tr><tr class="ft2"><td class="dc">${t('gaya')}</td><td></td><td class="nn">${T.out.n}</td><td class="ww">${f3(T.out.w / 1000)}</td></tr><tr class="ft3"><td class="dc">${t('baqiS')}</td><td></td><td class="nn">${T.in.n - T.out.n}</td><td class="ww">${f3((T.in.w - T.out.w) / 1000)}</td></tr>`;
+    const row = (lb, n, w, cls) => `<div class="rw ${cls || ''}"><span>${lb}</span><i>${n}</i><i>${f3(w / 1000)} g</i></div>`;
+    $('shStock').className = 'sb2';
+    $('shStock').innerHTML = names.map((n, i) => { const x = st[n]; return `<div class="blk c${i % 8}" data-rn="${esc(n)}"><b class="nm">${esc(n)}</b>${row(t('aya'), x.in.n, x.in.w)}${row(t('gaya'), x.out.n, x.out.w)}${row(t('baqiS'), x.in.n - x.out.n, x.in.w - x.out.w, 'bq')}</div>`; }).join('');
+    cards = card('kg', t('aya') + ' • ' + t('wazan'), f3(T.in.w / 1000) + ' g') + card('ko', t('gaya') + ' • ' + t('wazan'), f3(T.out.w / 1000) + ' g') + card('kb', t('baqiS') + ' • ' + t('wazan'), f3((T.in.w - T.out.w) / 1000) + ' g');
+    $('shCards').style.gridTemplateColumns = 'repeat(3,1fr)';
+  }
+  $('shCards').innerHTML = cards;
+  if (sh.type !== 'stock') $('shStock').className = 'stk';
+  $('shTable').classList.toggle('stkt', sh.type === 'stock');
+  const two = sh.type === 'gold' || sh.type === 'silver' || sh.type === 'ld';
+  ['shDay', 'shTwo', 'shBaqi'].forEach(id => $(id).style.display = two ? '' : 'none'); if (sh.type === 'ld') $('shDay').style.display = 'none'; $('shBox').style.display = two ? 'none' : '';
+  $('shAdd2').style.display = two ? '' : 'none';
+  if (sh.type === 'ld') { $('shAddL').textContent = t('got'); $('shAdd2L').textContent = t('gave'); }
+  else if (two) { const MW = t(sh.type === 'gold' ? 'goldW' : 'silverW'); $('shAddL').textContent = MW + ' ' + t('buy'); $('shAdd2L').textContent = MW + ' ' + t('sell'); $('dDate').value = VD || td; $('dToday').textContent = t('todayBtn'); } else $('shAddL').textContent = t('newLine');
+  $('shTable').innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="9" class="tx" style="color:#64748b">${t('noLine')}</td></tr>`}</tbody><tfoot>${foot}</tfoot>`;
+}
+let RN = null;
+$('shStock').onclick = e => { const b = e.target.closest('[data-rn]'); if (!b) return; RN = b.dataset.rn; $('rnName').value = RN; openM('mRen'); setTimeout(() => $('rnName').focus(), 60); };
+$('rnCancel').onclick = () => K3.back();
+$('rnSave').onclick = async () => {
+  const nn = $('rnName').value.trim(); if (!nn) { toast(t('needName'), true); return; }
+  if (nn !== RN) {
+    const i = S.set.stockItems.indexOf(RN); if (i >= 0) S.set.stockItems[i] = nn; else if (!S.set.stockItems.includes(nn)) S.set.stockItems.push(nn);
+    await putSet();
+    for (const sh of S.sheets.filter(x => x.type === 'stock')) if ((sh.lines || []).some(l => l.item === RN)) await putSheet({...sh, lines: sh.lines.map(l => l.item === RN ? {...l, item: nn} : l)});
+  }
+  closeM('mRen'); toast(t('saved')); renderSheet();
+};
+$('rnName').addEventListener('keydown', e => { if (e.key === 'Enter') $('rnSave').click(); });
+$('shTable').onclick = e => { const tr = e.target.closest('tr[data-l]'); if (tr) lineForm(tr.dataset.l); };
+$('shAdd').onclick = () => { const ty = cur().type; lineForm(null, ty === 'gold' || ty === 'silver' ? 'buy' : ty === 'ld' ? 'got' : null); };
+$('shAdd2').onclick = () => lineForm(null, cur().type === 'ld' ? 'gave' : 'sell');
+$('shTwo').onclick = e => { const tr = e.target.closest('tr[data-l]'); if (tr) lineForm(tr.dataset.l); };
+const shiftDay = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
+$('dPrev').onclick = () => { VD = shiftDay(VD || today(), -1); renderSheet(); };
+$('dNext').onclick = () => { VD = shiftDay(VD || today(), 1); renderSheet(); };
+$('dToday').onclick = () => { VD = null; renderSheet(); };
+$('dDate').onchange = () => { VD = $('dDate').value || null; renderSheet(); };
+
+/* ===== line form ===== */
+let LK = 'in', LITEM = '', WS_MANUAL = false;
+const karatChips = sel => S.set.karats.slice().sort((a, b) => b - a).map(k => `<button type="button" data-kc="${k}" class="${+sel === +k ? 'on' : ''}">${k}K</button>`).join('');
+function seg(a, b, ca, cb) { return `<div class="seg"><button type="button" data-k="${a}" class="${LK === a ? 'on ' + ca : ''}">${t(a === 'in' ? 'aya' : a)}</button><button type="button" data-k="${b}" class="${LK === b ? 'on ' + cb : ''}">${t(b === 'out' ? 'gaya' : b)}</button></div>`; }
+let PM = 'w';
+function lineForm(id, preset) {
+  const sh = cur(); const l = id ? sh.lines.find(x => x.id === id) : null; EDIT = l;
+  LK = l ? l.k : (preset || (sh.type === 'gold' || sh.type === 'silver' ? 'buy' : (sh.type === 'karat' ? 'out' : 'in'))); PM = l && l.pm === 'p' ? 'p' : 'w';
+  LITEM = l ? (l.item || '') : ''; WS_MANUAL = !!(l && l.wsm);
+  $('mlTitle').textContent = (l ? t('edit') : t('newLine')) + ' • ' + sh.name;
+  $('mlDel').style.display = l ? '' : 'none';
+  drawLine(l);
+  openM('mLine');
+}
+function drawLine(l) {
+  const sh = cur(); const v = (k, d = '') => l && l[k] != null && l[k] !== 0 ? l[k] : d;
+  const dateIn = `<label class="l">${t('date')}</label><input type="date" id="lDate" dir="ltr" value="${l && l.date ? l.date : (VD || today())}">`;
+  let h = '';
+  if (sh.type === 'karat') {
+    h = seg('in', 'out', 'in', 'out') + dateIn;
+    const wNames = S.set.waste.map(w => w.name);
+    h += `<label class="l">${t('item')}</label><input id="lItem" list="wsList" autocomplete="off" value="${esc(LITEM)}"><datalist id="wsList">${wNames.map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
+    if (LK === 'in') {
+      h += `<label class="l">${t('pure24')}</label><input id="lPure" type="number" inputmode="decimal" dir="ltr" value="${v('pure')}">`;
+    } else {
+      h += `<div class="row2"><div><label class="l">${t('nag')}</label><input id="lNag" type="number" inputmode="numeric" dir="ltr" value="${v('nag')}"></div><div><label class="l">${t('wazan')} (g)</label><input id="lWt" type="number" inputmode="decimal" dir="ltr" value="${v('wt')}"></div></div>`;
+      h += `<label class="l">${t('waste')} (g)</label><input id="lWaste" type="number" inputmode="decimal" dir="ltr" value="${l ? l.waste || '' : ''}">`;
+    }
+    h += `<label class="l">${t('karatW')}</label><input id="lKarat" type="number" inputmode="decimal" dir="ltr" value="${v('karat', LK === 'in' ? 21 : 21)}"><div class="chips" id="lKChips">${karatChips(v('karat', 21))}</div>`;
+    h += `<div class="res" id="lRes"></div>`;
+  } else if (sh.type === 'ld') {
+    h = seg('got', 'gave', 'in', 'out') + dateIn;
+    h += `<label class="l">${t('amount')}</label><input id="lRs" type="number" inputmode="decimal" dir="ltr" value="${v('rs')}" style="font-size:20px;font-weight:800">`;
+    h += `<label class="l">${t('tafseel')}</label><input id="lDet" autocomplete="off" value="${esc(l && l.det ? l.det : '')}">`;
+  } else if (sh.type === 'gold' || sh.type === 'silver') {
+    const defRate = sh.type === 'gold' ? S.set.gold : S.set.silver;
+    h = seg('buy', 'sell', 'in', 'out') + dateIn;
+    h += `<div class="row2"><div><label class="l">${t('wazan')} (g)</label><input id="lWt" type="number" inputmode="decimal" dir="ltr" value="${v('wt')}"></div><div><label class="l">${t('rate')}</label><input id="lRate" type="number" inputmode="decimal" dir="ltr" value="${l ? l.rate : (defRate || '')}"></div></div>`;
+    if (sh.type === 'gold') h += `<label class="l">${t('karatW')}</label><input id="lKarat" type="number" inputmode="decimal" dir="ltr" value="${v('karat', 21)}"><div class="chips" id="lKChips">${karatChips(v('karat', 21))}</div><div class="pm"><button type="button" data-pm="w" class="${PM === 'w' ? 'on' : ''}">${t('pmW')}</button><button type="button" data-pm="p" class="${PM === 'p' ? 'on' : ''}">${t('pmP')}</button></div>`;
+    h += `<label class="l">${t('amount')}</label><input id="lAmt" readonly tabindex="-1">`;
+    h += `<div class="res" id="lRes"></div>`;
+  } else {
+    h = seg('in', 'out', 'in', 'out') + dateIn;
+    const items = S.set.stockItems.slice(); if (LITEM && !items.includes(LITEM)) items.push(LITEM);
+    h += `<label class="l">${t('item')}</label><select id="lISel"><option value="">—</option>${items.map(i => `<option value="${esc(i)}" ${i === LITEM ? 'selected' : ''}>${esc(i)}</option>`).join('')}</select>`;
+    h += `<div class="row2"><div><label class="l">${t('nag')}</label><input id="lNag" type="number" inputmode="numeric" dir="ltr" value="${v('nag')}"></div><div><label class="l">${t('wazan')} (g)</label><input id="lWt" type="number" inputmode="decimal" dir="ltr" value="${v('wt')}"></div></div>`;
+  }
+  $('mlBody').innerHTML = h;
+  calcLine(true);
+}
+function calcLine(first) {
+  const sh = cur(); if (sh.type === 'ld') return; const g = id => $(id) ? num($(id).value) : 0; const res = $('lRes');
+  if (sh.type === 'karat') {
+    const k = g('lKarat');
+    if (LK === 'in') { const p = g('lPure'); res.innerHTML = p && k ? `${f3(p)} g (24K) ⟶ <span style="font-size:20px">${f3(toKarat(p, k))} g</span> (${k}K)<br><small>${f3(p)} × 24 ÷ ${k}</small>` : '—'; return; }
+    const item = $('lItem').value, nag = g('lNag'), wt = g('lWt');
+    if (!WS_MANUAL && !(first && EDIT)) { const aw = autoWaste(item, nag, wt); $('lWaste').value = aw ? aw : ''; }
+    const ws = g('lWaste'), tot = wt + ws;
+    res.innerHTML = wt && k ? `${t('kulWt')}: ${f3(tot)} g (${k}K)<br>⟶ <span style="font-size:20px">${f3(toPure(tot, k))} g</span> 24K<br><small>${f3(tot)} × ${k} ÷ 24</small>` : '—';
+  } else if (sh.type === 'gold' || sh.type === 'silver') {
+    const wt = g('lWt'), rate = g('lRate'), k = g('lKarat');
+    const base = sh.type === 'gold' && PM === 'p' && k > 0 ? toPure(wt, k) : wt;
+    $('lAmt').value = wt && rate ? money(lineCalc(sh, {wt, rate, karat: k, pm: PM}).amt) : '';
+    res.innerHTML = wt ? `${f3(wt)} g${k ? ' (' + k + 'K)' : ''} = ${f3(wt / TOLA)} ${t('tola')}${k ? '<br>24K: ' + f3(toPure(wt, k)) + ' g' : ''}${rate ? `<br><small>${f3(base)} ÷ 11.664 × ${money(rate)}</small>` : ''}` : '—';
+  }
+}
+function saveDraft() { if (!$('mLine').classList.contains('on')) return; try { sessionStorage.setItem('gk_draft', JSON.stringify({id: EDIT ? EDIT.id : null, LK, PM, LITEM, WS_MANUAL, f: collect(true)})); } catch (e) {} }
+$('mlBody').addEventListener('input', () => setTimeout(saveDraft, 0));
+$('mlBody').addEventListener('click', () => setTimeout(saveDraft, 0));
+$('mlBody').addEventListener('change', e => { if (e.target.id === 'lISel') LITEM = e.target.value; });
+$('mlBody').addEventListener('input', e => { if (e.target.id === 'lWaste') WS_MANUAL = true; if (e.target.id === 'lItem') LITEM = e.target.value; calcLine(); if (e.target.id === 'lKarat') $('lKChips').innerHTML = karatChips(e.target.value); });
+$('mlBody').addEventListener('click', e => {
+  const k = e.target.closest('[data-k]');
+  if (k) { const keep = collect(true); LK = k.dataset.k; drawLine(Object.assign({}, EDIT || {}, keep, {k: LK})); return; }
+  const pmb = e.target.closest('[data-pm]'); if (pmb) { PM = pmb.dataset.pm; document.querySelectorAll('[data-pm]').forEach(b => b.classList.toggle('on', b.dataset.pm === PM)); calcLine(); return; }
+  const kc = e.target.closest('[data-kc]'); if (kc) { $('lKarat').value = kc.dataset.kc; $('lKChips').innerHTML = karatChips(kc.dataset.kc); calcLine(); return; }
+  const ic = e.target.closest('[data-ic]'); if (ic) { LITEM = ic.dataset.ic; document.querySelectorAll('#lIChips button').forEach(b => b.classList.toggle('on', b.dataset.ic === LITEM)); }
+});
+function collect(loose) {
+  const g = id => $(id) ? num($(id).value) : 0; const o = {date: $('lDate') ? $('lDate').value || today() : today()};
+  if ($('lItem')) o.item = $('lItem').value.trim(); else if ($('lISel')) o.item = $('lISel').value; else if (LITEM) o.item = LITEM;
+  if ($('lDet')) o.det = $('lDet').value.trim();
+  ['lPure:pure', 'lNag:nag', 'lWt:wt', 'lWaste:waste', 'lKarat:karat', 'lRate:rate', 'lRs:rs'].forEach(p => { const [id, k] = p.split(':'); if ($(id)) o[k] = g(id); });
+  if ($('lWaste')) o.wsm = WS_MANUAL;
+  if (cur().type === 'gold') o.pm = PM;
+  return o;
+}
+$('mlCancel').onclick = () => K3.back();
+$('mlSave').onclick = async () => {
+  const sh = cur(), o = collect();
+  if (sh.type === 'karat') {
+    if (!(o.karat > 0)) { toast(t('needKarat'), true); return; }
+    if (LK === 'in' && !(o.pure > 0)) { toast(t('needWt'), true); return; }
+    if (LK === 'out' && !(o.wt > 0)) { toast(t('needWt'), true); return; }
+  } else if (sh.type === 'ld') {
+    if (!(o.rs > 0)) { toast(t('needRs'), true); return; }
+  } else if (sh.type === 'gold' || sh.type === 'silver') {
+    if (!(o.wt > 0)) { toast(t('needWt'), true); return; }
+    if (!(o.rate > 0)) { toast(t('needRate'), true); return; }
+    if (sh.type === 'gold' && !(o.karat > 0)) { toast(t('needKarat'), true); return; }
+  } else {
+    if (!o.item) { toast(t('needItem'), true); return; }
+    if (!(o.wt > 0) && !(o.nag > 0)) { toast(t('needWt'), true); return; }
+  }
+  const line = Object.assign(EDIT ? {id: EDIT.id, c: EDIT.c} : {id: uid(), c: Date.now()}, o, {k: LK});
+  if (sh.type === 'gold' || sh.type === 'silver') line.amt = lineCalc(sh, line).amt;
+  const lines = sh.lines.filter(x => x.id !== line.id).concat(line);
+  await putSheet({...sh, lines}); closeM('mLine'); toast(t('saved')); renderSheet();
+};
+$('mlDel').onclick = async () => {
+  const sh = cur(); if (!EDIT || !confirm(t('askBin'))) return;
+  await putSheet({...sh, lines: sh.lines.map(x => x.id === EDIT.id ? {...x, del: Date.now()} : x)}); closeM('mLine'); toast(t('toBin')); renderSheet();
+};
+
+/* ===== stock items ===== */
+let MI = [];
+$('shItems').onclick = () => { MI = (cur().items || []).slice(); drawMI(); openM('mItems'); };
+function drawMI() { $('miChips').innerHTML = MI.map((i, n) => `<button type="button" data-mi="${n}">${esc(i)} ✕</button>`).join(''); }
+$('miChips').onclick = e => { const b = e.target.closest('[data-mi]'); if (b) { MI.splice(+b.dataset.mi, 1); drawMI(); } };
+$('miAdd').onclick = () => { const v = $('miNew').value.trim(); if (v && !MI.includes(v)) MI.push(v); $('miNew').value = ''; drawMI(); };
+$('miNew').addEventListener('keydown', e => { if (e.key === 'Enter') $('miAdd').click(); });
+$('miCancel').onclick = () => K3.back();
+$('miSave').onclick = async () => { const v = $('miNew').value.trim(); if (v && !MI.includes(v)) MI.push(v); await putSheet({...cur(), items: MI}); closeM('mItems'); toast(t('saved')); renderSheet(); };
+
+/* ===== rates ===== */
+function renderRates() { $('rtGold').value = S.set.gold || ''; $('rtSilver').value = S.set.silver || ''; }
+$('rtSave').onclick = async () => { S.set.gold = num($('rtGold').value); S.set.silver = num($('rtSilver').value); await putSet(); toast(t('saved')); K3.back(); };
+
+/* ===== waste + karat ===== */
+let WK = [], WS = [];
+let SI = [];
+function renderWaste() { WK = S.set.karats.slice(); WS = JSON.parse(JSON.stringify(S.set.waste)); SI = S.set.stockItems.slice(); drawWK(); drawWS(); drawSI(); }
+function drawSI() { $('siChips').innerHTML = SI.map((x, n) => `<button type="button" data-si="${n}">${esc(x)} ✕</button>`).join(''); }
+$('siChips').onclick = e => { const b = e.target.closest('[data-si]'); if (b) { SI.splice(+b.dataset.si, 1); drawSI(); } };
+$('siAdd').onclick = () => { const v = $('siNew').value.trim(); if (v && !SI.includes(v)) SI.push(v); $('siNew').value = ''; drawSI(); };
+$('siNew').addEventListener('keydown', e => { if (e.key === 'Enter') $('siAdd').click(); });
+function drawWK() { $('wkChips').innerHTML = WK.slice().sort((a, b) => b - a).map(k => `<button type="button" data-wk="${k}">${k}K ✕</button>`).join(''); }
+$('wkChips').onclick = e => { const b = e.target.closest('[data-wk]'); if (b) { WK = WK.filter(k => +k !== +b.dataset.wk); drawWK(); } };
+$('wkAdd').onclick = () => { const v = num($('wkNew').value); if (v > 0 && v <= 24 && !WK.includes(v)) WK.push(v); $('wkNew').value = ''; drawWK(); };
+function drawWS() {
+  $('wsRows').innerHTML = WS.map((w, i) => `<div class="wr" data-i="${i}"><input data-f="name" value="${esc(w.name)}"><select data-f="mode"><option value="nag" ${w.mode === 'nag' ? 'selected' : ''}>${t('perNag')}</option><option value="wt" ${w.mode === 'wt' ? 'selected' : ''}>${t('perWt')}</option></select><input data-f="val" type="number" inputmode="decimal" dir="ltr" value="${w.val || ''}" placeholder="0.000"><input data-f="per" type="number" inputmode="decimal" dir="ltr" value="${w.per || ''}" placeholder="1" ${w.mode === 'nag' ? 'disabled style="opacity:.35"' : ''}><button class="x" data-x="${i}">✕</button></div>`).join('');
+}
+$('wsRows').addEventListener('input', e => { const r = e.target.closest('.wr'); if (!r) return; const w = WS[+r.dataset.i], f = e.target.dataset.f; w[f] = f === 'name' || f === 'mode' ? e.target.value : num(e.target.value); if (f === 'mode') drawWS(); });
+$('wsRows').addEventListener('change', e => { if (e.target.dataset.f === 'mode') { const r = e.target.closest('.wr'); WS[+r.dataset.i].mode = e.target.value; drawWS(); } });
+$('wsRows').addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { WS.splice(+x.dataset.x, 1); drawWS(); } });
+$('wsAdd').onclick = () => { WS.push({id: uid(), name: '', mode: 'wt', val: 0, per: 1}); drawWS(); const ins = $('wsRows').querySelectorAll('.wr input[data-f="name"]'); ins[ins.length - 1].focus(); };
+$('wsSave').onclick = async () => { const v = num($('wkNew').value); if (v > 0 && v <= 24 && !WK.includes(v)) WK.push(v); S.set.karats = WK; S.set.waste = WS.filter(w => w.name.trim()); { const v2 = $('siNew').value.trim(); if (v2 && !SI.includes(v2)) SI.push(v2); } S.set.stockItems = SI; await putSet(); toast(t('saved')); K3.back(); };
+
+/* ===== recycle bin ===== */
+function renderBin() {
+  const items = [];
+  S.sheets.forEach(s => {
+    if (s.del) items.push({w: s.del, html: `<div class="it"><div class="ic">${ICON[s.type]}</div><div class="nm"><b>${esc(s.name)}</b><small>${t('sheetW')} • ${t(s.type)} • ${shD(new Date(s.del).toISOString().slice(0, 10))}</small></div><button class="btn sm gr" data-rs="${s.id}">${t('restore')}</button><button class="btn sm rd" data-fs="${s.id}">${t('forever')}</button></div>`});
+    else (s.lines || []).forEach(l => { if (l.del) items.push({w: l.del, html: `<div class="it"><div class="ic">📝</div><div class="nm"><b>${esc(s.name)} • ${shD(l.date)}</b><small>${t('lineW')} • ${esc(l.item || '')} ${l.wt ? f3(l.wt) + ' g' : ''}${l.pure ? f3(l.pure) + ' g' : ''}${l.rs ? money(l.rs) : ''} ${esc(l.det || '')}</small></div><button class="btn sm gr" data-rl="${s.id}|${l.id}">${t('restore')}</button><button class="btn sm rd" data-fl="${s.id}|${l.id}">${t('forever')}</button></div>`}); });
+  });
+  items.sort((a, b) => b.w - a.w);
+  $('binList').innerHTML = items.length ? items.map(i => i.html).join('') : `<div class="empty">${t('binEmpty')}</div>`;
+}
+$('binList').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rs) { const s = S.sheets.find(x => x.id === b.dataset.rs); const n = {...s}; delete n.del; await putSheet(n); toast(t('restored')); }
+  else if (b.dataset.fs) { if (!confirm(t('askForever'))) return; await dropSheet(b.dataset.fs); }
+  else if (b.dataset.rl || b.dataset.fl) {
+    const [sid, lid] = (b.dataset.rl || b.dataset.fl).split('|'); const s = S.sheets.find(x => x.id === sid);
+    if (b.dataset.fl && !confirm(t('askForever'))) return;
+    const lines = b.dataset.rl ? s.lines.map(l => { if (l.id !== lid) return l; const n = {...l}; delete n.del; return n; }) : s.lines.filter(l => l.id !== lid);
+    await putSheet({...s, lines}); if (b.dataset.rl) toast(t('restored'));
+  }
+  renderBin();
+};
+
+/* ===== backup ===== */
+$('hBk').onclick = () => openM('mBk');
+const bkFile = () => new File([JSON.stringify({app: 'gold-khata', at: new Date().toISOString(), phone: ACC, sheets: S.sheets, set: S.set})], 'Gold Khata Backup ' + today() + '.json', {type: 'application/json'});
+function download(f) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }
+$('bkSave').onclick = () => { download(bkFile()); toast(t('saved')); };
+$('bkShare').onclick = async () => {
+  const f = bkFile();
+  try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: f.name}); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  download(f); toast(t('saved'));
+};
+$('bkLoad').onclick = () => $('bkFile').click();
+$('bkFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (d.app !== 'gold-khata' || !Array.isArray(d.sheets)) { toast(t('bkBad'), true); return; }
+    if (!confirm(t('bkAsk'))) return;
+    for (const old of S.sheets.slice()) if (!d.sheets.find(x => x.id === old.id)) await dropSheet(old.id);
+    S.set = Object.assign(DEF_SET(), d.set || {}); await putSet();
+    for (const sh of d.sheets) await putSheet(sh);
+    fixS(); closeM('mBk'); toast(t('restored')); go('home');
+  } catch (er) { toast(t('bkBad'), true); }
+};
+
+function restoreNav() {
+  if (window.ONLY_TYPE) { TYPE = ONLY_TYPE; }
+  let n = null, d = null; try { n = JSON.parse(sessionStorage.getItem('gk_nav') || 'null'); d = JSON.parse(sessionStorage.getItem('gk_draft') || 'null'); } catch (e) {}
+  if (!n || !n.CUR || (window.ONLY_TYPE && n.CUR === 'home')) { go(window.ONLY_TYPE ? 'list' : 'home'); return; }
+  if (window.ONLY_TYPE) n.TYPE = ONLY_TYPE;
+  TYPE = n.TYPE; SH = n.SH; VD = n.VD || null;
+  if ((n.CUR === 'sheet' && !cur()) || ((n.CUR === 'list' || n.CUR === 'sheet') && !TYPE)) { go('home'); return; }
+  go(n.CUR);
+  if (d && n.CUR === 'sheet') {
+    const sh = cur(); EDIT = d.id ? sh.lines.find(x => x.id === d.id) || null : null;
+    LK = d.LK; PM = d.PM || 'w'; LITEM = d.LITEM || ''; WS_MANUAL = !!d.WS_MANUAL;
+    $('mlTitle').textContent = (EDIT ? t('edit') : t('newLine')) + ' • ' + sh.name; $('mlDel').style.display = EDIT ? '' : 'none';
+    drawLine(Object.assign({}, EDIT || {}, d.f, {k: LK, pm: PM})); openM('mLine');
+  }
+}
+
+/* ===== doosre mobile ki entry khud aa jaye (har 15 second) ===== */
+let liveBusy = false;
+async function livePull() {
+  if (liveBusy || !ACC || !SB || document.visibilityState !== 'visible' || !navigator.onLine || pending.length) return;
+  const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+  if (document.querySelector('.modal.on')) return;
+  liveBusy = true; const old = S, before = JSON.stringify(S.sheets), pl = pending.length;
+  try {
+    await pull(); fixS();
+    if (pending.length !== pl || document.querySelector('.modal.on')) { S = old; return; }
+    if (JSON.stringify(S.sheets) === before) return;
+    await saveLocal(); const y = window.scrollY; go(CUR); window.scrollTo(0, y);
+  } catch (e) { S = old; } finally { liveBusy = false; }
+}
+setInterval(livePull, 15000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(livePull, 600); });
+window.addEventListener('online', () => setTimeout(livePull, 1500));
+
+/* ===== start ===== */
+async function openAccount(ph) {
+  ACC = 'hk1' + ph; S = (await IDB.get('state:' + ACC)) || EMPTY(); fixS(); pending = (await IDB.get('pending:' + ACC)) || [];
+  restoreNav();
+  try { if (navigator.onLine && await getSB()) { await flush(); if (!pending.length) { await pull(); fixS(); await saveLocal(); } go(CUR); } } catch (e) { console.warn(e); }
+}
+(async () => {
+  try { await IDB.open(); navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  const L = lsGet('hk1_license');
+  if (L && licOk()) await openAccount(L.phone); else location.replace('index.html');
+  setInterval(() => { if (!licOk()) location.replace('index.html'); }, 600000);
+})();
+</script>
+</body>
+</html>

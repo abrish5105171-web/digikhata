@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e3a8a">
-<title>Digi Khata Online</title>
+<title>Hisab Kitab aur Data Sheet</title>
 <script src="k3common.js"></script>
 
 <style>
@@ -47,11 +47,12 @@ input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;wi
 .lnk{background:none;border:0;color:#1d4ed8;text-decoration:underline;font-size:14px;cursor:pointer;margin-top:10px;font-family:inherit}
 #gChip{font-size:13px;background:rgba(255,255,255,.2);border-radius:10px;padding:4px 8px;display:none;cursor:pointer}
 </style>
+<script>(function(){var T={blue:['#1e3a8a','#3b82f6','#eff6ff'],pink:['#9d174d','#ec4899','#fdf2f8'],green:['#14532d','#16a34a','#f0fdf4'],purple:['#4c1d95','#8b5cf6','#f5f3ff'],orange:['#9a3412','#f97316','#fff7ed'],dark:['#020617','#334155','#e2e8f0']};var k;try{k=localStorage.getItem('hk1_theme')}catch(e){}var t=T[k];if(!t)return;var s=document.createElement('style');s.textContent='.hdr:not(#s-entry .hdr),.ks-hdr{background:linear-gradient(120deg,'+t[0]+','+t[1]+')!important;color:#fff!important}.ks-hdr h1,.ks-hdr .sub{color:#fff!important}body{background:'+t[2]+'!important}';document.head.appendChild(s);})();</script>
 </head>
 <body>
 <div class="hdr">
  <button class="ib" id="hBack" style="display:none"></button>
- <h1><span>Digi Khata Online</span><br><small id="days" style="display:none"></small></h1>
+ <h1><span>Hisab Kitab aur Data Sheet</span><br><small id="days" style="display:none"></small></h1>
  <span id="gChip"></span>
  <button class="ib" id="hSet" style="display:none">⚙</button>
 </div>
@@ -70,7 +71,9 @@ input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;wi
  </section>
  <section class="screen" id="s-home">
   <button class="big" onclick="go('digi.html')"><div class="ic" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">📒</div><div><b>Digi Khata</b><span data-x="digiSub"></span></div></button>
+  <button class="big" onclick="go('lenden.html')"><div class="ic" style="background:linear-gradient(135deg,#15803d,#22c55e)">🤝</div><div><b>Liya Diya Khata</b><span>Diya • Liya • do column</span></div></button>
   <button class="big" onclick="go('digi.html#sheet')"><div class="ic" style="background:linear-gradient(135deg,#ea580c,#fb923c)">🧾</div><div><b>Kharcha Sheet</b><span data-x="sheetSub"></span></div></button>
+  <button class="big" onclick="go('digi.html#year')"><div class="ic" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">📅</div><div><b>12 Mahine ki Sheet</b><span>January se December • har din ki line</span></div></button>
   <button class="big" onclick="openSet()"><div class="ic" style="background:linear-gradient(135deg,#334155,#64748b)">⚙</div><div><b data-x="settings"></b><span data-x="setSub"></span></div></button>
  </section>
  <section class="screen" id="s-set">
@@ -79,6 +82,8 @@ input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;wi
    <div class="info" data-x="screenNote"></div></div>
   <div class="blk"><h3><span class="ic" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">🌐</span><span data-x="language"></span></h3>
    <div class="opts" id="oLang" style="grid-template-columns:1fr 1fr"></div></div>
+  <div class="blk"><h3><span class="ic" style="background:linear-gradient(135deg,#db2777,#f59e0b)">🎨</span><span>Theme / Rang</span></h3>
+   <div class="opts" id="oTheme" style="grid-template-columns:repeat(4,1fr)"></div></div>
   <div class="blk"><h3><span class="ic" style="background:linear-gradient(135deg,#111827,#475569)">🔑</span><span data-x="license"></span></h3>
    <div class="lic" id="licBox"></div></div>
   
@@ -91,7 +96,7 @@ input{font-size:17px;padding:11px;border:1px solid #cbd5e1;border-radius:10px;wi
 <script>
 const CLOUD_URL = 'https://qjjcnnknltksmwsglyro.supabase.co';
 const CLOUD_KEY = 'sb_publishable_OF-Prjhvj2wTf5kpfZ16bA_YYFT2ovb';
-const LIC_SECRET = 'AWAIS786', LIC_APP = 'DIGI786', DAY = 86400000, GMAIL_ON = false;
+const LIC_SECRET = 'AWAIS786', LIC_APP = 'HISAB1', DAY = 86400000, GMAIL_ON = false;
 const $ = id => document.getElementById(id);
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -141,7 +146,7 @@ function parseKey(phone, key) {
 }
 function nowSafe() { const seen = Number(lsGet('k3_seen')) || 0, n = Math.max(Date.now(), seen); lsSet('k3_seen', n); return n; }
 function licInfo() {
-  const L = lsGet('k3_license'); if (!L) return null;
+  const L = lsGet('hk1_license'); if (!L) return null;
   const p = parseKey(L.phone, L.key); if (!p) return null;
   const exp = L.activated + p.days * DAY, left = Math.ceil((exp - nowSafe()) / DAY);
   return {...L, days: p.days, exp, left};
@@ -173,7 +178,7 @@ document.addEventListener('click', e => {
   const o = e.target.closest('[data-o]'); if (o) { lsSet('k3_orient', o.dataset.o); K3.applyOrient(); applyX(); }
 });
 function show(keep) {
-  const L = lsGet('k3_license'), i = licInfo(), ok = i && i.left > 0;
+  const L = lsGet('hk1_license'), i = licInfo(), ok = i && i.left > 0;
   $('days').style.display = ok ? '' : 'none';
   if (ok) { $('days').textContent = x('daysLeft').replace('{n}', i.left); if (!keep || CUR === 'lock' || !CUR) screenTo('home'); else if (CUR === 'set') renderSet(); renderChip(); }
   else { screenTo('lock'); if (L) { $('msg').style.display = ''; $('msg').textContent = x('expired'); $('ph').value = '0' + L.phone; $('keyBox').style.display = ''; } }
@@ -190,7 +195,7 @@ function renderChip() {
 }
 $('gChip').onclick = openSet;
 $('showKey').onclick = () => { $('keyBox').style.display = ''; $('key').focus(); };
-$('bLogout').onclick = () => { if (!confirm(x('logoutQ'))) return; localStorage.removeItem('k3_license'); $('msg').style.display = 'none'; $('pw').value = ''; $('keyBox').style.display = 'none'; screenTo('lock'); };
+$('bLogout').onclick = () => { if (!confirm(x('logoutQ'))) return; localStorage.removeItem('hk1_license'); $('msg').style.display = 'none'; $('pw').value = ''; $('keyBox').style.display = 'none'; screenTo('lock'); };
 $('act').onclick = async () => {
   const ph = normPhone($('ph').value), pw = $('pw').value, keyStr = $('key').value.trim();
   if (ph.length < 7) { toast(x('needMobile'), true); return; }
@@ -219,7 +224,7 @@ $('act').onclick = async () => {
       acct = {pw: pwh, key: p.key, serial: p.serial, days: p.days, activated, serials: [p.serial], created: new Date().toISOString()};
       const {error: e3} = await sb.from('khata2').insert({id, account: ph, kind: 'k3acct', data: acct, updated_at: new Date().toISOString()}); if (e3) throw e3;
     }
-    lsSet('k3_license', {phone: ph, key: acct.key, activated: acct.activated, pwh});
+    lsSet('hk1_license', {phone: ph, key: acct.key, activated: acct.activated, pwh});
     const i = licInfo();
     if (!i || i.left <= 0) { show(); $('keyBox').style.display = ''; toast(x('keyExpired'), true); return; }
     $('msg').style.display = 'none'; $('pw').value = ''; $('key').value = ''; $('keyBox').style.display = 'none'; show(); toast(x('loggedIn').replace('{n}', i.left));
@@ -230,14 +235,17 @@ $('act').onclick = async () => {
 
 applyX(); show();
 (async () => {
-  const L = lsGet('k3_license'); if (!L || !L.pwh) return;
+  const L = lsGet('hk1_license'); if (!L || !L.pwh) return;
   try {
     await loadSupa(); const sb = supabase.createClient(CLOUD_URL, CLOUD_KEY);
     const {data} = await sb.from('khata2').select('data').eq('id', 'k3acct:' + LIC_APP + ':' + L.phone).maybeSingle();
-    if (data && data.data.pw === L.pwh && (data.data.key !== L.key || data.data.activated !== L.activated)) { lsSet('k3_license', {...L, key: data.data.key, activated: data.data.activated}); show(true); }
+    if (data && data.data.pw === L.pwh && (data.data.key !== L.key || data.data.activated !== L.activated)) { lsSet('hk1_license', {...L, key: data.data.key, activated: data.data.activated}); show(true); }
   } catch (e) {}
 })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ===== theme ===== */
+(function(){const TH=[['','Asli','linear-gradient(120deg,#172554,#1e3a8a 55%,#db2777)'],['blue','Neela','linear-gradient(120deg,#1e3a8a,#3b82f6)'],['pink','Gulabi','linear-gradient(120deg,#9d174d,#ec4899)'],['green','Hara','linear-gradient(120deg,#14532d,#16a34a)'],['purple','Jamni','linear-gradient(120deg,#4c1d95,#8b5cf6)'],['orange','Narangi','linear-gradient(120deg,#9a3412,#f97316)'],['dark','Kaala','linear-gradient(120deg,#020617,#334155)']];const KEY='hk1_theme';let cur='';try{cur=localStorage.getItem(KEY)||''}catch(e){}const box=document.getElementById('oTheme');box.innerHTML=TH.map(t=>`<button data-th="${t[0]}" class="${t[0]===cur?'on':''}" style="background:${t[2]};color:#fff;border:3px solid ${t[0]===cur?'#facc15':'transparent'}">${t[1]}</button>`).join('');box.onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;try{b.dataset.th?localStorage.setItem(KEY,b.dataset.th):localStorage.removeItem(KEY)}catch(e){}location.reload();};})();
 </script>
 </body>
 </html>
